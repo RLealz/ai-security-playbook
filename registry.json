@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "ai-security-playbook",
   "description": "Vault-first AI Security Meta-Router, 7 Multi-Skill Workflow Combos, and Quarantine-Auditing Upstream Registry covering AppSec, AI/LLM Security, Authorized Pentesting, Cloud/K8s, Web3 Audits, OSINT, and Binary RE/Forensics.",
   "localSkills": [
@@ -63,7 +63,8 @@
         "google-mantis",
         "ghostsecurity-skills",
         "vibe-shield",
-        "project-codeguard"
+        "project-codeguard",
+        "grim-prompter-threat-model"
       ]
     },
     "ai-agent-llm-defense": {
@@ -120,7 +121,8 @@
       "localSkill": "combo-binary-re-forensics",
       "upstreamSkills": [
         "reverse-skill",
-        "raptor"
+        "raptor",
+        "grim-prompter-threat-model"
       ]
     }
   },
@@ -349,6 +351,15 @@
       "category": "Evidence-First Archival OSINT",
       "license": "MIT",
       "description": "Evidence-first historical and archival OSINT methodology skill for AI coding agents."
+    },
+    {
+      "id": "grim-prompter-threat-model",
+      "repo": "jmanico/grim-prompter",
+      "subPath": "skills/threat-model",
+      "tier": "defensive",
+      "category": "AppSec & Threat Modeling",
+      "license": "MIT",
+      "description": "Evidence-traced repository threat modeling skill generating structured STRIDE, dataflow, and mitigation analysis."
     }
   ],
   "agentFrameworks": [
@@ -550,6 +561,13 @@
       "domain": "MCP Security Lab",
       "license": "Unknown",
       "description": "Deliberately vulnerable MCP playground for reproducing and mitigating MCP tool-poisoning flaws."
+    },
+    {
+      "id": "apkscope",
+      "repo": "suffixing/apkscope",
+      "domain": "Android APK Reverse Engineering MCP",
+      "license": "MIT",
+      "description": "MCP server for static inspection, manifest auditing, and reverse engineering of Android APK artifacts."
     }
   ],
   "securityResources": [
@@ -780,6 +798,78 @@
       "url": "https://github.com/s-rah/onionscan",
       "category": "Read-Only Threat Intel",
       "description": "Investigative darkweb service auditing and breach intelligence monitoring references."
+    },
+    {
+      "name": "Wiretap",
+      "url": "https://github.com/aixisstudio/Wiretap",
+      "category": "AppSec, Cloud & Detection",
+      "description": "Presence-correlated host firewall detecting unattended outbound data exfiltration via OS idle correlation and flow DNA."
+    },
+    {
+      "name": "Zen Desktop",
+      "url": "https://github.com/irbis-sh/zen-desktop",
+      "category": "AppSec, Cloud & Detection",
+      "description": "Open-source system-wide ad-blocker, tracker blocker, and HTTPS privacy proxy for Windows, macOS, and Linux."
+    },
+    {
+      "name": "f-ck_data_brokers",
+      "url": "https://github.com/gary23w/f-ck_data_brokers",
+      "category": "OSINT & Forensics",
+      "description": "Local Python privacy automation tool generating and tracking data deletion and opt-out requests across 750+ data brokers."
+    },
+    {
+      "name": "pwn.college",
+      "url": "https://pwn.college/welcome/welcome/",
+      "category": "AppSec, Cloud & Detection",
+      "description": "Interactive browser-based cybersecurity education and binary exploitation training platform."
+    },
+    {
+      "name": "TuringPot",
+      "url": "https://github.com/tracebit-com/turingpot",
+      "category": "AI & LLM Security",
+      "description": "Open-source AI and LLM security honeypot for detecting and studying automated probing and agent abuse."
+    },
+    {
+      "name": "Microsoft AI Red Teaming Playground Labs",
+      "url": "https://github.com/microsoft/AI-Red-Teaming-Playground-Labs",
+      "category": "AI & LLM Security",
+      "description": "Official Microsoft hands-on sandbox labs for learning and evaluating Generative AI red-teaming techniques."
+    },
+    {
+      "name": "PwnedLabs AI Security Labs",
+      "url": "https://github.com/pwnedlabs/ai-security-labs",
+      "category": "AI & LLM Security",
+      "description": "Practical AI and cloud security lab scenarios covering LLM and infrastructure misconfigurations."
+    },
+    {
+      "name": "Prompt Injection CTF",
+      "url": "https://github.com/ppradyoth/prompt-injection-ctf",
+      "category": "AI & LLM Security",
+      "description": "Interactive Capture-The-Flag challenge suite for practicing prompt injection defense and robustness evaluation."
+    },
+    {
+      "name": "Awesome Malware Analysis",
+      "url": "https://github.com/rshipp/awesome-malware-analysis",
+      "category": "OSINT & Forensics",
+      "description": "Curated reference index of malware analysis tools, disassemblers, sandboxes, and DFIR resources."
+    },
+    {
+      "name": "Flyover Scrub",
+      "url": "https://github.com/lizTheDeveloper/flyover-scrub",
+      "category": "OSINT & Forensics",
+      "description": "Privacy utility for scrubbing and sanitizing location metadata and tracking artifacts."
+    },
+    {
+      "name": "ReproCase",
+      "url": "https://github.com/theasbug/reprocase",
+      "category": "AppSec, Cloud & Detection",
+      "description": "Structured workflow and tooling for packaging reproducible vulnerability proof-of-concepts in authorized reviews."
+    },
+    {
+      "name": "Naabu",
+      "url": "https://github.com/projectdiscovery/naabu",
+      "category": "OSINT & Forensics",
+      "description": "Fast, reliable port scanner by ProjectDiscovery written in Go for authorized attack-surface discovery."
     }
   ],
   "supplyChainAdvisories": [

@@ -14,11 +14,11 @@
 ## 📦 What's Inside
 
 1. **8 Built-in MIT Meta-Skills (`skills/*/SKILL.md`)**: Ready to drop into your agent today — `security-router` (authorized-scope gate + intent routing + curated resource tables) and **7 end-to-end Combo Orchestrators**.
-2. **25 Curated Upstream Skill Repositories (`registry.json`)**:
-   - **14 `defensive` skills**: AppSec code audits, AI/agent guardrails, Supabase RLS auditing, terminal protection, and smart contract security.
+2. **26 Curated Upstream Skill Repositories (`registry.json`)**:
+   - **15 `defensive` skills**: AppSec code audits, evidence-traced threat modeling (`grim-prompter-threat-model`), AI/agent guardrails, Supabase RLS auditing, terminal protection, and smart contract security.
    - **11 `vault` skill packs**: Bug bounty, purple/red-team frameworks, OSINT, MITRE ATT&CK / NIST CSF libraries, and binary reverse engineering packs isolated out-of-band.
-3. **18 Autonomous AI Security Frameworks & 10 Security MCP Servers (`registry.json`)**: Indexed without vendoring heavy third-party code or unverified container binaries.
-4. **38+ Curated Security Web Resources & Supply-Chain Advisories**: AppSec hubs, Web3 audit datasets, OSINT/DFIR toolchains, and verified forensic advisories (including legacy `ARTEX` Docker backdoor warnings).
+3. **18 Autonomous AI Security Frameworks & 11 Security MCP Servers (`registry.json`)**: Indexed without vendoring heavy third-party code or unverified container binaries (now including `suffixing/apkscope` Android APK RE MCP).
+4. **50 Curated Security Web Resources & Supply-Chain Advisories**: AppSec hubs, Web3 audit datasets, OSINT/DFIR toolchains, host firewalls & privacy guards (`Wiretap`, `Zen Desktop`, `f-ck_data_brokers`), interactive labs (`pwn.college`, `TuringPot`, `AI-Red-Teaming-Playground-Labs`, `ai-security-labs`, `prompt-injection-ctf`), and verified forensic advisories (including legacy `ARTEX` Docker backdoor warnings).
 5. **Built-in Static Quarantine Scanner (`scripts/scan_quarantine.py`)**: Clones with Git hooks disabled (`core.hooksPath` = null device), strips `.git`, checks for instruction-override strings, hidden bidirectional Unicode Trojan characters, `package.json` lifecycle hooks, and piped/dynamic execution primitives before installing.
 
 ---
@@ -65,7 +65,7 @@ chmod +x install.sh
 <summary><strong>2. Install a Security Workflow Combo (Vault-First Routing + Quarantine Audit)</strong></summary>
 
 ```powershell
-# List all 7 Combos, 25 Upstream Skills (defensive vs vault), Frameworks & MCPs
+# List all 7 Combos, 26 Upstream Skills (defensive vs vault), Frameworks & MCPs
 .\install.ps1 -List
 
 # Combo 1 (Defensive only): AppSec & Code Audit (cloudflare-security-audit, anthropic-defending-code, deepsec, mantis, ghostsecurity, vibe-shield, codeguard)
@@ -152,9 +152,11 @@ This playbook unifies curated security skills, autonomous multi-agent security p
 
 ---
 
-## 1. Core Defensive & AppSec Agent Skills (`14 Defensive Upstream Skills`)
+## 1. Core Defensive & AppSec Agent Skills (`15 Defensive Upstream Skills`)
 
 Installed into your active agent skills directory (`tier: "defensive"`) to guard codebases, AI agents, terminal sessions, and smart contracts during everyday development:
+
+* **`grim-prompter-threat-model`** ([`jmanico/grim-prompter`](https://github.com/jmanico/grim-prompter), `MIT`): Evidence-traced repository threat modeling skill generating structured STRIDE, dataflow, and mitigation reports.
 
 * **`cloudflare-security-audit`** ([`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill), `MIT`): Multi-phase coding-agent security audit workflow emitting independently verified, machine-readable findings.
 * **`anthropic-defending-code`** ([`anthropics/defending-code-reference-harness`](https://github.com/anthropics/defending-code-reference-harness)): Threat modeling, scan triage, DnR hunting, and automated defensive patching skills.
@@ -198,17 +200,17 @@ Standalone multi-agent frameworks run in isolated containers/worktrees rather th
 
 ---
 
-## 4. Security, Vulnerability & OSINT MCP Servers (`10 Servers`)
+## 4. Security, Vulnerability & OSINT MCP Servers (`11 Servers`)
 
 Full specifications live in [`skills/security-router/references/SECURITY_RESOURCES.md`](skills/security-router/references/SECURITY_RESOURCES.md):
 
-* **SAST & RE**: [`semgrep/mcp`](https://github.com/semgrep/mcp) (`MIT`), [`morluto/rea`](https://github.com/morluto/rea) (`Reverse Engineer Anything` — native/managed/Electron/mobile MCP).
+* **SAST & RE**: [`semgrep/mcp`](https://github.com/semgrep/mcp) (`MIT`), [`morluto/rea`](https://github.com/morluto/rea) (`Reverse Engineer Anything` — native/managed/Electron/mobile MCP), [`suffixing/apkscope`](https://github.com/suffixing/apkscope) (`Android APK` static & reverse-engineering MCP).
 * **OSINT & Threat Intel**: [`OpenOSINT/OpenOSINT`](https://github.com/OpenOSINT/OpenOSINT) (`MIT`), [`badchars/darknet-mcp-server`](https://github.com/badchars/darknet-mcp-server) (`MIT`, 66 threat-intel tools), [`marc-shade/world-intel-mcp`](https://github.com/marc-shade/world-intel-mcp) (`MIT`).
 * **Authorized Pentest Orchestration & Labs**: [`0x4m4/hexstrike-ai`](https://github.com/0x4m4/hexstrike-ai) (`MIT`), [`0xSojalSec/PentestAgent`](https://github.com/0xSojalSec/PentestAgent) (`MIT`), [`irraz/vulnerator-ai`](https://github.com/irraz/vulnerator-ai) (`MIT`), [`yuhano/PentestGPT-MCP`](https://github.com/yuhano/PentestGPT-MCP), and [`harishsg993010/damn-vulnerable-MCP-server`](https://github.com/harishsg993010/damn-vulnerable-MCP-server) (training lab).
 
 ---
 
-## 5. AppSec, Cloud, Web3, OSINT & Forensics Toolchains (`38+ Curated Resources`)
+## 5. AppSec, Cloud, Web3, OSINT & Forensics Toolchains (`50 Curated Resources`)
 
 Organized across 4 pillars inside [`SECURITY_RESOURCES.md`](skills/security-router/references/SECURITY_RESOURCES.md):
 1. **AI & LLM Red-Teaming / Guardrails**: `promptfoo`, `NVIDIA/garak`, `deepteam`, `cisco-ai-defense/skill-scanner`, `openguardrails`, `Trusted-AI/adversarial-robustness-toolbox`, `splx-ai/agentic-radar`, `protectai/modelscan`, `AIGoat`, `AgentDojo`, `CyberGym`, `Arcanum-Sec/sec-context`, Gray Swan Arena, Adversa AI.

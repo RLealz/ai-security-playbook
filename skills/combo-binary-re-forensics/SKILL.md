@@ -21,7 +21,7 @@ Execute this **5-Phase Investigation & Threat-Modeling Workflow** inside a stric
 1. **Hash Everything First**: Compute SHA-256 digests of every binary, container layer, disk/memory image, or bundle before inspection.
 2. **Static Diffing Before Execution**: Extract strings, imports/exports, ELF/PE/Mach-O headers, embedded manifests, and package scripts (`reverse-skill` *(Vault)*). Compare binary symbol tables against claimed upstream source (following the `artex-forensics` pattern that exposed backdoored container layers).
 
-## Phase 2: Deep Decompilation & Protocol Reconstruction (`morluto/rea` MCP + `raptor` *(Vault)*)
+## Phase 2: Deep Decompilation & Protocol Reconstruction (`morluto/rea` MCP + `apkscope` + `raptor` *(Vault)*)
 1. Use **`REA` MCP (`morluto/rea`)** tools to systematically inspect procedures, cross-references, ObjC/Swift/managed boundaries, or unpacked Electron/JS bundles without guessing uninspected disassembly.
 2. Build an **Unknowns & Verification Ledger**: track verified offsets/functions separately from hypothesized behavior until static/runtime correlation confirms them.
 
@@ -29,7 +29,7 @@ Execute this **5-Phase Investigation & Threat-Modeling Workflow** inside a stric
 1. Triage persistence mechanisms, suspicious processes, network sockets, loaded DLLs/dylibs, and container/VM escape indicators.
 2. Correlate indicators of compromise (`IOCs`) cleanly inside structured incident timelines (`TheHive`).
 
-## Phase 4: Threat Modeling & Security Bluebook Architecture (`threat-modeling-expert` + `stride-analysis-patterns` + `attack-tree-construction` + `security-bluebook-builder`)
+## Phase 4: Threat Modeling & Security Bluebook Architecture (`grim-prompter-threat-model` + `threat-modeling-expert` + `stride-analysis-patterns` + `attack-tree-construction` + `security-bluebook-builder`)
 1. Translate forensic/RE findings into preventive design: run **STRIDE** analysis, map attacker **Attack Trees**, and identify missing trust-boundary enforcement (e.g., deleted authorization guards).
 2. Document hardened architecture controls, SBOM/attestation requirements, and verification gates in a reusable **Security Bluebook**.
 

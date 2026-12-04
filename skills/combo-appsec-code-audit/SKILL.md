@@ -4,7 +4,7 @@ description: >
   Combo 1 Orchestrator: Full-Stack AppSec & Codebase Security Audit. Use when auditing a repository, web app,
   REST/GraphQL API, authentication flow, database query layer, or Supabase RLS configuration for vulnerabilities.
   Orchestrates cloudflare-security-audit, anthropic-defending-code, vercel-deepsec, google-mantis,
-  ghostsecurity-skills, vibe-shield, and project-codeguard alongside Semgrep MCP, TruffleHog, and Trivy.
+  ghostsecurity-skills, vibe-shield, project-codeguard, and grim-prompter-threat-model alongside Semgrep MCP, TruffleHog, and Trivy.
 license: MIT
 metadata:
   author: RLealz
@@ -17,7 +17,7 @@ Execute this **5-Phase AppSec Audit Sequence** when reviewing source repositorie
 
 ---
 
-## Phase 1: Architecture & Threat-Surface Context (`anthropic-defending-code` + `ghostsecurity-skills`)
+## Phase 1: Architecture & Threat-Surface Context (`anthropic-defending-code` + `ghostsecurity-skills` + `grim-prompter-threat-model`)
 1. **Map Entry Points & Trust Boundaries**: Enumerate HTTP routes, RPC/GraphQL resolvers, webhooks, background workers, file uploads, and database RLS / tenant-isolation boundaries.
 2. **Identify High-Value Assets**: Map session/JWT issuance, billing/payment handlers, admin endpoints, secret stores, and outbound SSRF sinks (`fetch`, `axios`, `requests`, subprocess wrappers).
 
