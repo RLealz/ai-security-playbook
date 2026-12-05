@@ -101,7 +101,7 @@ function Show-RegistryList {
         Write-Host ("    Upstream Skills              : {0}" -f $upList) -ForegroundColor DarkGray
     }
 
-    Write-Host "`n[25 Upstream Security Skills (-Skill <id>)]" -ForegroundColor Magenta
+    Write-Host "`n[$($Registry.upstreamSkills.Count) Upstream Security Skills (-Skill <id>)]" -ForegroundColor Magenta
     foreach ($u in $Registry.upstreamSkills) {
         Write-Host ("  - {0,-30} [{1,-9}] [{2}] ({3}) - {4}" -f $u.id, $u.tier, $u.category, $u.license, $u.repo)
     }

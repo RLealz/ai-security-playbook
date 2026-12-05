@@ -23,7 +23,7 @@ Execute this **5-Phase AI Defense Sequence** whenever building LLM-backed apps, 
    * Instruction-override text or hidden bidirectional Unicode Trojan characters (`RULE_PI_OVERRIDE`, `RULE_BIDI_TROJAN`).
    * `package.json` `preinstall`/`install`/`postinstall` lifecycle scripts and auto-run Claude/IDE hook definitions.
    * Remote downloads piped directly to shell interpreters (`RULE_REMOTE_PIPE`) or encoded dynamic execution primitives (`RULE_DYNAMIC_EXEC`).
-3. **MCP Tool-Poisoning Check**: Review every MCP tool schema description, parameter default, and return path for hidden instructions (`agent-scan` / `ai-infra-guard` / `splx-ai/agentic-radar`).
+3. **MCP Tool-Poisoning & Server Check**: Wrap untrusted MCP endpoints with `trailofbits/mcp-context-protector`, test custom MCP servers with `PortSwigger/mcp-server-scanner`, and review every MCP tool schema description, parameter default, and return path for hidden instructions (`agent-scan` / `ai-infra-guard` / `splx-ai/agentic-radar`).
 
 ## Phase 2: Prompt, RAG & Data-Boundary Hardening (`openguardrails` + `Arcanum-Sec/sec-context`)
 1. **Separate Control vs Data Planes**: Isolate system instructions from retrieved RAG chunks, web-scraped DOM content, emails, PR comments, and file uploads.

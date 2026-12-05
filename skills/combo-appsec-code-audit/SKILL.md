@@ -25,7 +25,7 @@ Execute this **5-Phase AppSec Audit Sequence** when reviewing source repositorie
 1. Run deterministic static checks before manual reasoning:
    * `vibe-shield` (92-rule static SAST, leaked secret patterns, Supabase RLS checks).
    * `semgrep/mcp` for AST-level injection, auth-bypass, deserialization, and XSS sinks.
-   * `trufflehog` & `trivy` for leaked credentials, vulnerable dependencies, Dockerfiles, and IaC drift.
+   * `trufflehog` & `trivy` (`aquasecurity/trivy-mcp`) for leaked credentials, vulnerable dependencies, Dockerfiles, and IaC drift (centralize triage in `DefectDojo/defectdojo-mcp` where deployed).
 2. Triage noise up front: separate reachable user-controlled sources from dead code or test fixtures.
 
 ## Phase 3: Deep Vulnerability Triage & Verification (`cloudflare-security-audit` + `vercel-deepsec` + `google-mantis`)

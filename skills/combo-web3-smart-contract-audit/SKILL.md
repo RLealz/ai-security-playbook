@@ -21,8 +21,8 @@ Execute this **5-Phase Smart Contract Audit Pipeline** across Solidity/EVM or So
 1. Map inheritance graphs, upgradeability proxies, admin/multisig timelocks, token precision/decimals, and external DeFi integrations (oracles, AMMs, bridges, flash-loan callbacks).
 2. Define **Protocol Invariants** explicitly (e.g., total shares vs underlying vault assets, solvency guarantees, access-control monotonicity).
 
-## Phase 2: Static Analysis & Known Vulnerability Sweeps (`trailofbits-skills` + `crytic/slither` + `ConsenSysDiligence/mythril`)
-1. Run `slither` and symbolic execution (`mythril`) across the build tree; separate real state-corruption paths from benign gas/informational hints.
+## Phase 2: Static Analysis & Known Vulnerability Sweeps (`trailofbits-skills` + `crytic/slither` + `trailofbits/slither-mcp` + `ConsenSysDiligence/mythril`)
+1. Run `slither` (or query call-graphs/inheritance via `trailofbits/slither-mcp`) and symbolic execution (`mythril`) across the build tree; separate real state-corruption paths from benign gas/informational hints.
 2. Cross-reference integration patterns against **`Cyfrin Solodit`** (`solodit.cyfrin.io`) and **`SunWeb3Sec/DeFiHackLabs`** historical root-cause postmortems (read-only reentrancy, fee-on-transfer/rebasing tokens, oracle staleness, rounding direction, first-depositor inflation, EIP-712 signature replay).
 
 ## Phase 3: Stateful Fuzzing & Formal Verification (`crytic/echidna` + Foundry Fuzz + `certora.com`)

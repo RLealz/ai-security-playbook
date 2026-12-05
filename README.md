@@ -17,8 +17,8 @@
 2. **26 Curated Upstream Skill Repositories (`registry.json`)**:
    - **15 `defensive` skills**: AppSec code audits, evidence-traced threat modeling (`grim-prompter-threat-model`), AI/agent guardrails, Supabase RLS auditing, terminal protection, and smart contract security.
    - **11 `vault` skill packs**: Bug bounty, purple/red-team frameworks, OSINT, MITRE ATT&CK / NIST CSF libraries, and binary reverse engineering packs isolated out-of-band.
-3. **18 Autonomous AI Security Frameworks & 11 Security MCP Servers (`registry.json`)**: Indexed without vendoring heavy third-party code or unverified container binaries (now including `suffixing/apkscope` Android APK RE MCP).
-4. **50 Curated Security Web Resources & Supply-Chain Advisories**: AppSec hubs, Web3 audit datasets, OSINT/DFIR toolchains, host firewalls & privacy guards (`Wiretap`, `Zen Desktop`, `f-ck_data_brokers`), interactive labs (`pwn.college`, `TuringPot`, `AI-Red-Teaming-Playground-Labs`, `ai-security-labs`, `prompt-injection-ctf`), and verified forensic advisories (including legacy `ARTEX` Docker backdoor warnings).
+3. **21 Autonomous AI Security Frameworks & 20 Security MCP Servers (`registry.json`)**: Indexed without vendoring heavy third-party code or unverified container binaries (covering VPS pentest agents, Caido/Burp proxy MCPs, Prowler/Trivy cloud MCPs, DefectDojo ASPM, Slither Web3 SAST, and REA/Ghidra/APKScope RE MCPs).
+4. **54 Curated Security Web Resources & Supply-Chain Advisories**: AppSec hubs, Web3 audit datasets, OSINT/DFIR toolchains, MCP security wrappers (`mcp-context-protector`, `mcp-server-scanner`), cloud & proxy tools (`Prowler`, `Caido`), host firewalls & privacy guards (`Wiretap`, `Zen Desktop`, `f-ck_data_brokers`), interactive labs (`pwn.college`, `TuringPot`, `AI-Red-Teaming-Playground-Labs`, `ai-security-labs`, `prompt-injection-ctf`), and verified forensic advisories (including legacy `ARTEX` Docker backdoor warnings).
 5. **Built-in Static Quarantine Scanner (`scripts/scan_quarantine.py`)**: Clones with Git hooks disabled (`core.hooksPath` = null device), strips `.git`, checks for instruction-override strings, hidden bidirectional Unicode Trojan characters, `package.json` lifecycle hooks, and piped/dynamic execution primitives before installing.
 
 ---
@@ -190,31 +190,33 @@ Automatically routed by `install.ps1` / `install.sh` to `<TargetDir>-vault-secur
 
 ---
 
-## 3. Autonomous AI Security & Pentest Agent Frameworks (`18 Cataloged Platforms`)
+## 3. Autonomous AI Security & Pentest Agent Frameworks (`21 Cataloged Platforms`)
 
-Standalone multi-agent frameworks run in isolated containers/worktrees rather than installed as global IDE skills:
+Standalone multi-agent frameworks and operator CLIs run in isolated containers/worktrees rather than installed as global IDE skills:
 
-* **Full-Stack Autonomous Pentesters**: [`usestrix/strix`](https://github.com/usestrix/strix) (`Apache-2.0`), [`KeygraphHQ/shannon`](https://github.com/KeygraphHQ/shannon) (`AGPL-3.0`), [`vxcontrol/pentagi`](https://github.com/vxcontrol/pentagi) (`MIT`), [`GreyDGL/PentestGPT`](https://github.com/GreyDGL/PentestGPT) (`MIT`), [`aliasrobotics/cai`](https://github.com/aliasrobotics/cai), [`samugit83/redamon`](https://github.com/samugit83/redamon) (`MIT`), [`BitterSecurity/Decepticon`](https://github.com/BitterSecurity/Decepticon) (`Apache-2.0`), [`Armur-Ai/Pentest-Swarm-AI`](https://github.com/Armur-Ai/Pentest-Swarm-AI) (`AGPL-3.0`), [`CyberStrikeus/CyberStrike`](https://github.com/CyberStrikeus/CyberStrike) (`AGPL-3.0`).
+* **Full-Stack Autonomous Pentesters & VPS CLIs**: [`usestrix/strix`](https://github.com/usestrix/strix) (`Apache-2.0`), [`KeygraphHQ/shannon`](https://github.com/KeygraphHQ/shannon) (`AGPL-3.0`), [`vxcontrol/pentagi`](https://github.com/vxcontrol/pentagi) (`MIT`), [`Zyrexnn/Cybermes`](https://github.com/Zyrexnn/Cybermes) (`Apache-2.0`), [`KKingZero/Zypheron-CLI`](https://github.com/KKingZero/Zypheron-CLI) (`MIT`), [`pikpikcu/airecon`](https://github.com/pikpikcu/airecon) (`MIT`), [`GreyDGL/PentestGPT`](https://github.com/GreyDGL/PentestGPT) (`MIT`), [`aliasrobotics/cai`](https://github.com/aliasrobotics/cai), [`samugit83/redamon`](https://github.com/samugit83/redamon) (`MIT`), [`BitterSecurity/Decepticon`](https://github.com/BitterSecurity/Decepticon) (`Apache-2.0`), [`Armur-Ai/Pentest-Swarm-AI`](https://github.com/Armur-Ai/Pentest-Swarm-AI) (`AGPL-3.0`), [`CyberStrikeus/CyberStrike`](https://github.com/CyberStrikeus/CyberStrike) (`AGPL-3.0`).
 * **ARTEX Distributions**: [`failsafe-security/artex`](https://github.com/failsafe-security/artex) (hardened source-built `v0.3.15`) and [`BaaRai/ARTEX`](https://github.com/BaaRai/ARTEX) (active English continuation; builds locally from source — see Section 6 advisory).
 * **Oracle-Verified & Whitebox Code Agents**: [`0xSteph/pentest-ai`](https://github.com/0xSteph/pentest-ai) (`MIT`), [`0xSteph/pentest-ai-agents`](https://github.com/0xSteph/pentest-ai-agents) (`MIT`), [`Kritt-ai/open-kritt`](https://github.com/Kritt-ai/open-kritt) (`AGPL-3.0`), [`hadriansecurity/OpenHack`](https://github.com/hadriansecurity/OpenHack) (`MIT`), [`LumosLab-Innovation/OpenHunterAI`](https://github.com/LumosLab-Innovation/OpenHunterAI), [`evilsocket/audit`](https://github.com/evilsocket/audit) (`MIT`), [`cynative/cynative`](https://github.com/cynative/cynative) (`Apache-2.0`).
 
 ---
 
-## 4. Security, Vulnerability & OSINT MCP Servers (`11 Servers`)
+## 4. Security, Vulnerability & OSINT MCP Servers (`20 Servers`)
 
 Full specifications live in [`skills/security-router/references/SECURITY_RESOURCES.md`](skills/security-router/references/SECURITY_RESOURCES.md):
 
-* **SAST & RE**: [`semgrep/mcp`](https://github.com/semgrep/mcp) (`MIT`), [`morluto/rea`](https://github.com/morluto/rea) (`Reverse Engineer Anything` — native/managed/Electron/mobile MCP), [`suffixing/apkscope`](https://github.com/suffixing/apkscope) (`Android APK` static & reverse-engineering MCP).
+* **SAST, ASPM, Cloud & Web3**: [`semgrep/mcp`](https://github.com/semgrep/mcp) (`MIT`), [`aquasecurity/trivy-mcp`](https://github.com/aquasecurity/trivy-mcp) (`MIT`), [`prowler-cloud/prowler`](https://github.com/prowler-cloud/prowler) (`Apache-2.0`, `mcp_server`), [`DefectDojo/defectdojo-mcp`](https://github.com/DefectDojo/defectdojo-mcp) (`BSD-3-Clause`), [`trailofbits/slither-mcp`](https://github.com/trailofbits/slither-mcp) (`AGPL-3.0`).
+* **Reverse Engineering**: [`morluto/rea`](https://github.com/morluto/rea) (`MIT`, `Reverse Engineer Anything`), [`LaurieWired/GhidraMCP`](https://github.com/LaurieWired/GhidraMCP) (`Apache-2.0`), [`suffixing/apkscope`](https://github.com/suffixing/apkscope) (`MIT`, Android APK RE MCP).
+* **Web Proxies & Scoped Recon**: [`c0tton-fluff/caido-mcp-server`](https://github.com/c0tton-fluff/caido-mcp-server) (`MIT`), [`PortSwigger/mcp-server`](https://github.com/PortSwigger/mcp-server) (`Apache-2.0`), [`cyproxio/mcp-for-security`](https://github.com/cyproxio/mcp-for-security) (`MIT`), [`0xPratikPatil/NmapMCP`](https://github.com/0xPratikPatil/NmapMCP) (`MIT`).
 * **OSINT & Threat Intel**: [`OpenOSINT/OpenOSINT`](https://github.com/OpenOSINT/OpenOSINT) (`MIT`), [`badchars/darknet-mcp-server`](https://github.com/badchars/darknet-mcp-server) (`MIT`, 66 threat-intel tools), [`marc-shade/world-intel-mcp`](https://github.com/marc-shade/world-intel-mcp) (`MIT`).
 * **Authorized Pentest Orchestration & Labs**: [`0x4m4/hexstrike-ai`](https://github.com/0x4m4/hexstrike-ai) (`MIT`), [`0xSojalSec/PentestAgent`](https://github.com/0xSojalSec/PentestAgent) (`MIT`), [`irraz/vulnerator-ai`](https://github.com/irraz/vulnerator-ai) (`MIT`), [`yuhano/PentestGPT-MCP`](https://github.com/yuhano/PentestGPT-MCP), and [`harishsg993010/damn-vulnerable-MCP-server`](https://github.com/harishsg993010/damn-vulnerable-MCP-server) (training lab).
 
 ---
 
-## 5. AppSec, Cloud, Web3, OSINT & Forensics Toolchains (`50 Curated Resources`)
+## 5. AppSec, Cloud, Web3, OSINT & Forensics Toolchains (`54 Curated Resources`)
 
 Organized across 4 pillars inside [`SECURITY_RESOURCES.md`](skills/security-router/references/SECURITY_RESOURCES.md):
-1. **AI & LLM Red-Teaming / Guardrails**: `promptfoo`, `NVIDIA/garak`, `deepteam`, `cisco-ai-defense/skill-scanner`, `openguardrails`, `Trusted-AI/adversarial-robustness-toolbox`, `splx-ai/agentic-radar`, `protectai/modelscan`, `AIGoat`, `AgentDojo`, `CyberGym`, `Arcanum-Sec/sec-context`, Gray Swan Arena, Adversa AI.
-2. **AppSec, Cloud & Detection**: `trivy`, `trufflehog`, `wazuh`, `SigmaHQ/sigma`, `redcanaryco/atomic-red-team`, `bunkerweb`, `Cybereason-Public/owLSM`, `OWASP/wstg`, `OWASP/CheatSheetSeries`, `PayloadsAllTheThings`, `SecLists`, `WebHackersWeapons`, `hexbrainai.com`, `defectdojo.com`, `ipurple.team`, PortSwigger Top 10, TryHackMe, Cyber Library.
+1. **AI & LLM Red-Teaming / Guardrails**: `promptfoo`, `NVIDIA/garak`, `deepteam`, `cisco-ai-defense/skill-scanner`, `openguardrails`, `trailofbits/mcp-context-protector`, `PortSwigger/mcp-server-scanner`, `Trusted-AI/adversarial-robustness-toolbox`, `splx-ai/agentic-radar`, `protectai/modelscan`, `AIGoat`, `AgentDojo`, `CyberGym`, `Arcanum-Sec/sec-context`, Gray Swan Arena, Adversa AI.
+2. **AppSec, Cloud & Detection**: `trivy`, `prowler-cloud/prowler`, `caido.io`, `trufflehog`, `wazuh`, `SigmaHQ/sigma`, `redcanaryco/atomic-red-team`, `bunkerweb`, `Cybereason-Public/owLSM`, `OWASP/wstg`, `OWASP/CheatSheetSeries`, `PayloadsAllTheThings`, `SecLists`, `WebHackersWeapons`, `hexbrainai.com`, `defectdojo.com`, `ipurple.team`, PortSwigger Top 10, TryHackMe, Cyber Library.
 3. **Web3 & Smart Contract Security**: `crytic/slither`, `crytic/echidna`, `ConsenSysDiligence/mythril`, `ConsenSysDiligence/surya`, `SunWeb3Sec/DeFiHackLabs`, `Cyfrin/audit-checklist`, `devdacian/ai-auditor-primers`, `0xMacro/awesome-solana-security`, `OffcierCia/On-Chain-Investigations-Tools-List`, `OffcierCia/Crypto-OpSec-SelfGuard-RoadMap`, `solodit.cyfrin.io`, `certora.com`, `updraft.cyfrin.io`.
 4. **OSINT, DFIR & Privacy**: `bbot`, `subfinder`, `web-check`, `maigret`, `sherlock`, `theHarvester`, `Velocidex/velociraptor`, `TheHive`, `malwoverview`, `ForensicsTools`, `forensicosint.com`, `deaddrop.theosintconsultants.com`, `xcircle.me`, `opensourcemalware.com`, `cybermonit.com/leaks`, `privacyguides.org`, `thenewoil.org`.
 

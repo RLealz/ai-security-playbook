@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": "ai-security-playbook",
   "description": "Vault-first AI Security Meta-Router, 7 Multi-Skill Workflow Combos, and Quarantine-Auditing Upstream Registry covering AppSec, AI/LLM Security, Authorized Pentesting, Cloud/K8s, Web3 Audits, OSINT, and Binary RE/Forensics.",
   "localSkills": [
@@ -489,6 +489,27 @@
       "category": "Offensive Security Harness",
       "license": "AGPL-3.0",
       "description": "Open-source AI-powered offensive security harness for automated engagement workflows."
+    },
+    {
+      "id": "cybermes-runtime",
+      "repo": "Zyrexnn/Cybermes",
+      "category": "Hermes-Powered Pentest & Bounty Agent",
+      "license": "Apache-2.0",
+      "description": "Autonomous offensive security and bug-bounty runtime pairing Go recon utilities, Hermes Agent, scope.yaml locks, and MCP."
+    },
+    {
+      "id": "zypheron-cli",
+      "repo": "KKingZero/Zypheron-CLI",
+      "category": "Local-First Pentest & DevSecOps CLI",
+      "license": "MIT",
+      "description": "Local-first terminal security workflow, evidence manager, and MCP-enabled multi-LLM CLI for authorized testing."
+    },
+    {
+      "id": "airecon",
+      "repo": "pikpikcu/airecon",
+      "category": "TUI + Kali Sandbox Recon Agent",
+      "license": "MIT",
+      "description": "Autonomous TUI reconnaissance and security assessment agent pairing a Dockerized Kali sandbox with local SQLite FTS5 CVE/Nuclei indexing."
     }
   ],
   "mcpServers": [
@@ -568,6 +589,69 @@
       "domain": "Android APK Reverse Engineering MCP",
       "license": "MIT",
       "description": "MCP server for static inspection, manifest auditing, and reverse engineering of Android APK artifacts."
+    },
+    {
+      "id": "caido-mcp-server",
+      "repo": "c0tton-fluff/caido-mcp-server",
+      "domain": "Web Proxy / HTTPQL MCP",
+      "license": "MIT",
+      "description": "60+ tool MCP server and CLI bridging the lightweight headless Caido web proxy (HTTPQL, replays, WebSockets, scopes) to AI agents."
+    },
+    {
+      "id": "burp-mcp-server",
+      "repo": "PortSwigger/mcp-server",
+      "domain": "Burp Suite Proxy MCP",
+      "license": "Apache-2.0",
+      "description": "Official PortSwigger extension embedding an MCP server inside Burp Suite for scoped proxy history, HTTP/1.1 & HTTP/2 requests, and Repeater workflows."
+    },
+    {
+      "id": "mcp-for-security",
+      "repo": "cyproxio/mcp-for-security",
+      "domain": "Modular Recon & Scanner MCPs",
+      "license": "MIT",
+      "description": "Modular collection of single-tool MCP wrappers (FFUF, Nuclei, Nmap, Masscan, SQLMap) for least-privilege authorized testing."
+    },
+    {
+      "id": "nmap-mcp",
+      "repo": "0xPratikPatil/NmapMCP",
+      "domain": "Granular Guardrailed Nmap MCP",
+      "license": "MIT",
+      "description": "35-tool granular Nmap MCP server featuring private-range guardrails, flag allowlists, and scan-history diffing."
+    },
+    {
+      "id": "prowler-mcp",
+      "repo": "prowler-cloud/prowler",
+      "domain": "Multi-Cloud Compliance MCP",
+      "license": "Apache-2.0",
+      "description": "Official Prowler MCP server (mcp_server) exposing AWS, Azure, GCP, Kubernetes, and M365 cloud security posture and compliance checks."
+    },
+    {
+      "id": "trivy-mcp",
+      "repo": "aquasecurity/trivy-mcp",
+      "domain": "Container, IaC & SBOM MCP",
+      "license": "MIT",
+      "description": "Official Aqua Security Trivy MCP plugin (trivy plugin install mcp) for container image, filesystem, IaC, secret, and SBOM scanning."
+    },
+    {
+      "id": "defectdojo-mcp",
+      "repo": "DefectDojo/defectdojo-mcp",
+      "domain": "ASPM & Vulnerability Triage MCP",
+      "license": "BSD-3-Clause",
+      "description": "Official DefectDojo MCP server connecting AI agents to DefectDojo REST API v2 to query, deduplicate, and triage security findings."
+    },
+    {
+      "id": "slither-mcp",
+      "repo": "trailofbits/slither-mcp",
+      "domain": "Solidity Smart Contract SAST MCP",
+      "license": "AGPL-3.0",
+      "description": "Trail of Bits MCP server exposing deterministic Slither static analysis, call graphs, and inheritance queries for Solidity audits."
+    },
+    {
+      "id": "ghidra-mcp",
+      "repo": "LaurieWired/GhidraMCP",
+      "domain": "Ghidra Binary Decompilation MCP",
+      "license": "Apache-2.0",
+      "description": "MCP server and Ghidra plugin exposing binary decompilation, function/symbol renaming, imports/exports, and cross-references."
     }
   ],
   "securityResources": [
@@ -870,6 +954,30 @@
       "url": "https://github.com/projectdiscovery/naabu",
       "category": "OSINT & Forensics",
       "description": "Fast, reliable port scanner by ProjectDiscovery written in Go for authorized attack-surface discovery."
+    },
+    {
+      "name": "Trail of Bits MCP Context Protector",
+      "url": "https://github.com/trailofbits/mcp-context-protector",
+      "category": "AI & LLM Security",
+      "description": "Security proxy wrapper defending MCP clients against tool poisoning, line-jumping, ANSI control deception, and credential/history theft."
+    },
+    {
+      "name": "PortSwigger MCP Server Scanner",
+      "url": "https://github.com/PortSwigger/mcp-server-scanner",
+      "category": "AI & LLM Security",
+      "description": "Burp Suite extension that discovers and security-tests MCP servers via JSON-RPC 2.0 fuzzing and active/passive vulnerability checks."
+    },
+    {
+      "name": "Caido",
+      "url": "https://caido.io",
+      "category": "AppSec, Cloud & Detection",
+      "description": "Lightweight Rust/C++ web security auditing proxy and headless CLI (caido-cli) purpose-built for low-footprint local and VPS testing."
+    },
+    {
+      "name": "Prowler",
+      "url": "https://github.com/prowler-cloud/prowler",
+      "category": "AppSec, Cloud & Detection",
+      "description": "Open-source multi-cloud security posture and CIS/NIST compliance assessment platform across AWS, Azure, GCP, and Kubernetes."
     }
   ],
   "supplyChainAdvisories": [

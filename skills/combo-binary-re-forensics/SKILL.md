@@ -21,8 +21,8 @@ Execute this **5-Phase Investigation & Threat-Modeling Workflow** inside a stric
 1. **Hash Everything First**: Compute SHA-256 digests of every binary, container layer, disk/memory image, or bundle before inspection.
 2. **Static Diffing Before Execution**: Extract strings, imports/exports, ELF/PE/Mach-O headers, embedded manifests, and package scripts (`reverse-skill` *(Vault)*). Compare binary symbol tables against claimed upstream source (following the `artex-forensics` pattern that exposed backdoored container layers).
 
-## Phase 2: Deep Decompilation & Protocol Reconstruction (`morluto/rea` MCP + `apkscope` + `raptor` *(Vault)*)
-1. Use **`REA` MCP (`morluto/rea`)** tools to systematically inspect procedures, cross-references, ObjC/Swift/managed boundaries, or unpacked Electron/JS bundles without guessing uninspected disassembly.
+## Phase 2: Deep Decompilation & Protocol Reconstruction (`morluto/rea` MCP + `LaurieWired/GhidraMCP` + `apkscope` + `raptor` *(Vault)*)
+1. Use **`REA` MCP (`morluto/rea`)**, **`LaurieWired/GhidraMCP`**, and **`suffixing/apkscope`** to systematically inspect procedures, cross-references, ObjC/Swift/managed boundaries, Android APKs, or unpacked Electron/JS bundles without guessing uninspected disassembly.
 2. Build an **Unknowns & Verification Ledger**: track verified offsets/functions separately from hypothesized behavior until static/runtime correlation confirms them.
 
 ## Phase 3: Host, Memory & Incident DFIR Correlation (`Velocidex/velociraptor` + `TheHive`)

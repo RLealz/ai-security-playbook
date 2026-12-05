@@ -21,8 +21,8 @@ Execute this **5-Phase Cloud & Detection Hardening Pipeline** when reviewing inf
 1. Align baseline controls to the target stack (NIST CSF 2.0, CIS Docker/Kubernetes Benchmarks, MITRE ATT&CK).
 2. Identify blast radius: admin IAM policies, wildcard cloud roles, public object buckets, exposed management ports, and shared container sockets.
 
-## Phase 2: Container, IaC & Dependency Vulnerability Scan (`aquasecurity/trivy` + `cynative/cynative`)
-1. Audit Dockerfiles, Kubernetes YAML/Helm charts, Terraform plans, and SBOMs with `trivy`.
+## Phase 2: Cloud, Container, IaC & Dependency Scan (`aquasecurity/trivy` + `aquasecurity/trivy-mcp` + `prowler-cloud/prowler` + `cynative/cynative`)
+1. Audit cloud posture (`prowler` / `prowler` `mcp_server`), Dockerfiles, Kubernetes YAML/Helm charts, Terraform plans, and SBOMs (`trivy` / `trivy-mcp`).
 2. Enforce non-root containers, read-only root filesystems where possible, dropped Linux capabilities, pinned image SHA-256 digests, and network policies (`NetworkPolicy` default-deny egress/ingress).
 
 ## Phase 3: Secrets, CI/CD & Perimeter Hardening (`trufflesecurity/trufflehog` + `bunkerity/bunkerweb`)

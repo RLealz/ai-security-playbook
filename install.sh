@@ -304,7 +304,7 @@ for s in r['localSkills']:
 print('\n=== 7 Curated Combos (--combo <name>) ===')
 for k, c in r['combos'].items():
     print(f\"  - {k}: {c['name']} [{', '.join(c['upstreamSkills'])}]\")
-print('\n=== 25 Upstream Skills (--skill <id>) ===')
+print(f'\n=== {len(r["upstreamSkills"])} Upstream Skills (--skill <id>) ===')
 for u in r['upstreamSkills']:
     print(f\"  - {u['id']} [{u['tier']}] [{u['category']}] ({u['license']}) -> {u['repo']}\")
 "
