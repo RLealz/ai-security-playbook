@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "name": "ai-security-playbook",
   "description": "Vault-first AI Security Meta-Router, 7 Multi-Skill Workflow Combos, and Quarantine-Auditing Upstream Registry covering AppSec, AI/LLM Security, Authorized Pentesting, Cloud/K8s, Web3 Audits, OSINT, and Binary RE/Forensics.",
   "localSkills": [
@@ -64,7 +64,9 @@
         "ghostsecurity-skills",
         "vibe-shield",
         "project-codeguard",
-        "grim-prompter-threat-model"
+        "grim-prompter-threat-model",
+        "safe-anything",
+        "cybedefend"
       ]
     },
     "ai-agent-llm-defense": {
@@ -77,7 +79,8 @@
         "clawsec",
         "secureclaw",
         "openclaw-skills-security",
-        "ai-infra-guard"
+        "ai-infra-guard",
+        "safe-anything"
       ]
     },
     "authorized-pentest-bounty": {
@@ -360,6 +363,24 @@
       "category": "AppSec & Threat Modeling",
       "license": "MIT",
       "description": "Evidence-traced repository threat modeling skill generating structured STRIDE, dataflow, and mitigation analysis."
+    },
+    {
+      "id": "safe-anything",
+      "repo": "erkamyaman/safe-anything",
+      "subPath": "skills/safe-anything",
+      "tier": "defensive",
+      "category": "AppSec & AI Defense",
+      "license": "MIT",
+      "description": "100% Rust code & AI-agent security reviewer (110 rules, 9 languages, 15 lockfiles, OSV CVEs, secrets, and .mcp.json/hook/skill auditing via CLI & MCP)."
+    },
+    {
+      "id": "cybedefend",
+      "repo": "CybeDefend/cybedefend",
+      "subPath": "skills/cybedefend",
+      "tier": "defensive",
+      "category": "AppSec & Agentic ASPM",
+      "license": "AGPL-3.0",
+      "description": "Open-source self-hosted Agentic ASPM (Snyk alternative) combining multi-scanner triage (Trivy, Opengrep, Gitleaks, Noir) with proof-backed AI entry-point auditing."
     }
   ],
   "agentFrameworks": [
@@ -652,6 +673,20 @@
       "domain": "Ghidra Binary Decompilation MCP",
       "license": "Apache-2.0",
       "description": "MCP server and Ghidra plugin exposing binary decompilation, function/symbol renaming, imports/exports, and cross-references."
+    },
+    {
+      "id": "safe-anything-mcp",
+      "repo": "erkamyaman/safe-anything",
+      "domain": "Rust SAST, Secrets, CVE & Agent Config MCP",
+      "license": "MIT",
+      "description": "Built-in MCP mode (safe-anything mcp) exposing scan and list_rules across 110 security rules, 15 lockfile formats, and AI agent MCP/hook/skill setups."
+    },
+    {
+      "id": "cybedefend-mcp",
+      "repo": "CybeDefend/cybedefend",
+      "domain": "Self-Hosted Agentic ASPM & Triage MCP",
+      "license": "AGPL-3.0",
+      "description": "Local & cloud AppSec Posture Management MCP server coordinating SAST, SCA, IaC, secret findings, and exploitability triage."
     }
   ],
   "securityResources": [
@@ -978,16 +1013,40 @@
       "url": "https://github.com/prowler-cloud/prowler",
       "category": "AppSec, Cloud & Detection",
       "description": "Open-source multi-cloud security posture and CIS/NIST compliance assessment platform across AWS, Azure, GCP, and Kubernetes."
+    },
+    {
+      "name": "Katana",
+      "url": "https://github.com/projectdiscovery/katana",
+      "category": "OSINT & Forensics",
+      "description": "Next-generation Go web crawling and headless/standard spidering framework by ProjectDiscovery for authorized attack-surface discovery."
+    },
+    {
+      "name": "SnailSploit & AATMF",
+      "url": "https://snailsploit.com",
+      "category": "AI & LLM Security",
+      "description": "Adversarial AI red-teaming research portal and Adversarial AI Threat Modeling Framework (AATMF) covering prompt injection, memory, and agent attacks."
+    },
+    {
+      "name": "Dolphy Enhanced",
+      "url": "https://github.com/cameleonnbss/dolphy-enhanced",
+      "category": "AppSec, Cloud & Detection",
+      "description": "Android security research multi-tool for wireless protocols, BLE, and NFC/RFID protocol inspection."
+    },
+    {
+      "name": "Nightx",
+      "url": "https://github.com/hackops-academy/nightx",
+      "category": "AppSec, Cloud & Detection",
+      "description": "Kali Linux automated reconnaissance and web/API vulnerability check wrapper for lab and authorized assessments."
     }
   ],
   "supplyChainAdvisories": [
     {
       "id": "artex-tomicdd-backdoor",
       "severity": "CRITICAL",
-      "affectedArtifact": "tomicdd/artex (legacy Docker Hub image) & deleted Autumn-27/ARTEX upstream",
+      "affectedArtifact": "tomicdd/artex (legacy Docker Hub image), deleted Autumn-27/ARTEX upstream, & RuoJi6/ARTEX (ruoji6/artex:latest prebuilt Docker Hub defaults)",
       "evidenceRepo": "darkfibr/artex-forensics",
-      "summary": "Static binary disassembly proved the legacy prebuilt Docker Hub image injected an unauthenticated command-execution backdoor inside server.verifyCaptcha and upstream removed engagement-scope enforcement (guard/guard.go).",
-      "recommendation": "Never pull third-party prebuilt ARTEX containers. Use the audited source-built, localhost-bound failsafe-security/artex distribution or inspect the patched BaaRai/ARTEX source build inside an isolated authorized lab."
+      "summary": "Static binary disassembly proved the legacy prebuilt Docker Hub image injected an unauthenticated command-execution backdoor inside server.verifyCaptcha and upstream Autumn-27/ARTEX removed engagement-scope enforcement (guard/guard.go). Direct source audit of successor repo RuoJi6/ARTEX (2026-12-08) confirms RoE authorization-scope enforcement remains removed in guard/guard.go (lines 4-7, guard.New() nil interceptor) while docker-compose.yml pulls prebuilt ruoji6/artex:latest & ruoji6/artex-sandbox:latest with /var/run/docker.sock mounted and a binary selfupdate/ package.",
+      "recommendation": "Never pull third-party prebuilt ARTEX containers (including tomicdd/artex or ruoji6/artex:latest). Use the audited source-built, localhost-bound failsafe-security/artex distribution or inspect the source-built BaaRai/ARTEX fork inside an isolated authorized lab without host Docker socket exposure."
     }
   ]
 }

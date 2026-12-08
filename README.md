@@ -14,11 +14,11 @@
 ## 📦 What's Inside
 
 1. **8 Built-in MIT Meta-Skills (`skills/*/SKILL.md`)**: Ready to drop into your agent today — `security-router` (authorized-scope gate + intent routing + curated resource tables) and **7 end-to-end Combo Orchestrators**.
-2. **26 Curated Upstream Skill Repositories (`registry.json`)**:
-   - **15 `defensive` skills**: AppSec code audits, evidence-traced threat modeling (`grim-prompter-threat-model`), AI/agent guardrails, Supabase RLS auditing, terminal protection, and smart contract security.
+2. **28 Curated Upstream Skill Repositories (`registry.json`)**:
+   - **17 `defensive` skills**: AppSec code audits, 100% Rust code & agent-config scanning (`safe-anything`), self-hosted Agentic ASPM (`cybedefend`), evidence-traced threat modeling (`grim-prompter-threat-model`), AI/agent guardrails, Supabase RLS auditing, terminal protection, and smart contract security.
    - **11 `vault` skill packs**: Bug bounty, purple/red-team frameworks, OSINT, MITRE ATT&CK / NIST CSF libraries, and binary reverse engineering packs isolated out-of-band.
-3. **21 Autonomous AI Security Frameworks & 20 Security MCP Servers (`registry.json`)**: Indexed without vendoring heavy third-party code or unverified container binaries (covering VPS pentest agents, Caido/Burp proxy MCPs, Prowler/Trivy cloud MCPs, DefectDojo ASPM, Slither Web3 SAST, and REA/Ghidra/APKScope RE MCPs).
-4. **54 Curated Security Web Resources & Supply-Chain Advisories**: AppSec hubs, Web3 audit datasets, OSINT/DFIR toolchains, MCP security wrappers (`mcp-context-protector`, `mcp-server-scanner`), cloud & proxy tools (`Prowler`, `Caido`), host firewalls & privacy guards (`Wiretap`, `Zen Desktop`, `f-ck_data_brokers`), interactive labs (`pwn.college`, `TuringPot`, `AI-Red-Teaming-Playground-Labs`, `ai-security-labs`, `prompt-injection-ctf`), and verified forensic advisories (including legacy `ARTEX` Docker backdoor warnings).
+3. **21 Autonomous AI Security Frameworks & 22 Security MCP Servers (`registry.json`)**: Indexed without vendoring heavy third-party code or unverified container binaries (covering VPS pentest agents, Rust `safe-anything` & `CybeDefend` ASPM MCPs, Caido/Burp proxy MCPs, Prowler/Trivy cloud MCPs, DefectDojo ASPM, Slither Web3 SAST, and REA/Ghidra/APKScope RE MCPs).
+4. **58 Curated Security Web Resources & Supply-Chain Advisories**: AppSec hubs, Web3 audit datasets, OSINT/DFIR toolchains (`katana`, `naabu`, `subfinder`), MCP security wrappers (`mcp-context-protector`, `mcp-server-scanner`), cloud & proxy tools (`Prowler`, `Caido`), host firewalls & privacy guards (`Wiretap`, `Zen Desktop`, `f-ck_data_brokers`), interactive labs (`pwn.college`, `TuringPot`, `AI-Red-Teaming-Playground-Labs`, `ai-security-labs`, `prompt-injection-ctf`, `snailsploit.com`), and verified forensic advisories (including legacy `tomicdd/artex` & `RuoJi6/ARTEX` warnings).
 5. **Built-in Static Quarantine Scanner (`scripts/scan_quarantine.py`)**: Clones with Git hooks disabled (`core.hooksPath` = null device), strips `.git`, checks for instruction-override strings, hidden bidirectional Unicode Trojan characters, `package.json` lifecycle hooks, and piped/dynamic execution primitives before installing.
 
 ---
@@ -65,7 +65,7 @@ chmod +x install.sh
 <summary><strong>2. Install a Security Workflow Combo (Vault-First Routing + Quarantine Audit)</strong></summary>
 
 ```powershell
-# List all 7 Combos, 26 Upstream Skills (defensive vs vault), Frameworks & MCPs
+# List all 7 Combos, 28 Upstream Skills (defensive vs vault), Frameworks & MCPs
 .\install.ps1 -List
 
 # Combo 1 (Defensive only): AppSec & Code Audit (cloudflare-security-audit, anthropic-defending-code, deepsec, mantis, ghostsecurity, vibe-shield, codeguard)
@@ -152,10 +152,12 @@ This playbook unifies curated security skills, autonomous multi-agent security p
 
 ---
 
-## 1. Core Defensive & AppSec Agent Skills (`15 Defensive Upstream Skills`)
+## 1. Core Defensive & AppSec Agent Skills (`17 Defensive Upstream Skills`)
 
 Installed into your active agent skills directory (`tier: "defensive"`) to guard codebases, AI agents, terminal sessions, and smart contracts during everyday development:
 
+* **`safe-anything`** ([`erkamyaman/safe-anything`](https://github.com/erkamyaman/safe-anything), `MIT`): 100% Rust code & AI-agent security reviewer (110 rules, 9 languages, 15 lockfiles, OSV CVEs, leaked secrets, and `.mcp.json`/hook/skill auditing via CLI & MCP).
+* **`cybedefend`** ([`CybeDefend/cybedefend`](https://github.com/CybeDefend/cybedefend), `AGPL-3.0`): Self-hosted Agentic ASPM (open-source Snyk alternative) combining multi-scanner triage (`Trivy`, `Opengrep`, `Gitleaks`, `OWASP Noir`) with proof-backed AI entry-point auditing & MCP.
 * **`grim-prompter-threat-model`** ([`jmanico/grim-prompter`](https://github.com/jmanico/grim-prompter), `MIT`): Evidence-traced repository threat modeling skill generating structured STRIDE, dataflow, and mitigation reports.
 
 * **`cloudflare-security-audit`** ([`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill), `MIT`): Multi-phase coding-agent security audit workflow emitting independently verified, machine-readable findings.
@@ -200,11 +202,11 @@ Standalone multi-agent frameworks and operator CLIs run in isolated containers/w
 
 ---
 
-## 4. Security, Vulnerability & OSINT MCP Servers (`20 Servers`)
+## 4. Security, Vulnerability & OSINT MCP Servers (`22 Servers`)
 
 Full specifications live in [`skills/security-router/references/SECURITY_RESOURCES.md`](skills/security-router/references/SECURITY_RESOURCES.md):
 
-* **SAST, ASPM, Cloud & Web3**: [`semgrep/mcp`](https://github.com/semgrep/mcp) (`MIT`), [`aquasecurity/trivy-mcp`](https://github.com/aquasecurity/trivy-mcp) (`MIT`), [`prowler-cloud/prowler`](https://github.com/prowler-cloud/prowler) (`Apache-2.0`, `mcp_server`), [`DefectDojo/defectdojo-mcp`](https://github.com/DefectDojo/defectdojo-mcp) (`BSD-3-Clause`), [`trailofbits/slither-mcp`](https://github.com/trailofbits/slither-mcp) (`AGPL-3.0`).
+* **SAST, ASPM, Cloud & Web3**: [`erkamyaman/safe-anything`](https://github.com/erkamyaman/safe-anything) (`MIT`, `safe-anything mcp`), [`CybeDefend/cybedefend`](https://github.com/CybeDefend/cybedefend) (`AGPL-3.0`, ASPM MCP), [`semgrep/mcp`](https://github.com/semgrep/mcp) (`MIT`), [`aquasecurity/trivy-mcp`](https://github.com/aquasecurity/trivy-mcp) (`MIT`), [`prowler-cloud/prowler`](https://github.com/prowler-cloud/prowler) (`Apache-2.0`, `mcp_server`), [`DefectDojo/defectdojo-mcp`](https://github.com/DefectDojo/defectdojo-mcp) (`BSD-3-Clause`), [`trailofbits/slither-mcp`](https://github.com/trailofbits/slither-mcp) (`AGPL-3.0`).
 * **Reverse Engineering**: [`morluto/rea`](https://github.com/morluto/rea) (`MIT`, `Reverse Engineer Anything`), [`LaurieWired/GhidraMCP`](https://github.com/LaurieWired/GhidraMCP) (`Apache-2.0`), [`suffixing/apkscope`](https://github.com/suffixing/apkscope) (`MIT`, Android APK RE MCP).
 * **Web Proxies & Scoped Recon**: [`c0tton-fluff/caido-mcp-server`](https://github.com/c0tton-fluff/caido-mcp-server) (`MIT`), [`PortSwigger/mcp-server`](https://github.com/PortSwigger/mcp-server) (`Apache-2.0`), [`cyproxio/mcp-for-security`](https://github.com/cyproxio/mcp-for-security) (`MIT`), [`0xPratikPatil/NmapMCP`](https://github.com/0xPratikPatil/NmapMCP) (`MIT`).
 * **OSINT & Threat Intel**: [`OpenOSINT/OpenOSINT`](https://github.com/OpenOSINT/OpenOSINT) (`MIT`), [`badchars/darknet-mcp-server`](https://github.com/badchars/darknet-mcp-server) (`MIT`, 66 threat-intel tools), [`marc-shade/world-intel-mcp`](https://github.com/marc-shade/world-intel-mcp) (`MIT`).
@@ -212,19 +214,19 @@ Full specifications live in [`skills/security-router/references/SECURITY_RESOURC
 
 ---
 
-## 5. AppSec, Cloud, Web3, OSINT & Forensics Toolchains (`54 Curated Resources`)
+## 5. AppSec, Cloud, Web3, OSINT & Forensics Toolchains (`58 Curated Resources`)
 
 Organized across 4 pillars inside [`SECURITY_RESOURCES.md`](skills/security-router/references/SECURITY_RESOURCES.md):
-1. **AI & LLM Red-Teaming / Guardrails**: `promptfoo`, `NVIDIA/garak`, `deepteam`, `cisco-ai-defense/skill-scanner`, `openguardrails`, `trailofbits/mcp-context-protector`, `PortSwigger/mcp-server-scanner`, `Trusted-AI/adversarial-robustness-toolbox`, `splx-ai/agentic-radar`, `protectai/modelscan`, `AIGoat`, `AgentDojo`, `CyberGym`, `Arcanum-Sec/sec-context`, Gray Swan Arena, Adversa AI.
-2. **AppSec, Cloud & Detection**: `trivy`, `prowler-cloud/prowler`, `caido.io`, `trufflehog`, `wazuh`, `SigmaHQ/sigma`, `redcanaryco/atomic-red-team`, `bunkerweb`, `Cybereason-Public/owLSM`, `OWASP/wstg`, `OWASP/CheatSheetSeries`, `PayloadsAllTheThings`, `SecLists`, `WebHackersWeapons`, `hexbrainai.com`, `defectdojo.com`, `ipurple.team`, PortSwigger Top 10, TryHackMe, Cyber Library.
+1. **AI & LLM Red-Teaming / Guardrails**: `promptfoo`, `NVIDIA/garak`, `deepteam`, `cisco-ai-defense/skill-scanner`, `openguardrails`, `trailofbits/mcp-context-protector`, `PortSwigger/mcp-server-scanner`, `Trusted-AI/adversarial-robustness-toolbox`, `splx-ai/agentic-radar`, `protectai/modelscan`, `AIGoat`, `AgentDojo`, `CyberGym`, `Arcanum-Sec/sec-context`, `snailsploit.com` (`AATMF`), Gray Swan Arena, Adversa AI.
+2. **AppSec, Cloud & Detection**: `trivy`, `prowler-cloud/prowler`, `caido.io`, `trufflehog`, `wazuh`, `SigmaHQ/sigma`, `redcanaryco/atomic-red-team`, `bunkerweb`, `Cybereason-Public/owLSM`, `OWASP/wstg`, `OWASP/CheatSheetSeries`, `PayloadsAllTheThings`, `SecLists`, `WebHackersWeapons`, `cameleonnbss/dolphy-enhanced`, `hackops-academy/nightx`, `hexbrainai.com`, `defectdojo.com`, `ipurple.team`, PortSwigger Top 10, TryHackMe, Cyber Library.
 3. **Web3 & Smart Contract Security**: `crytic/slither`, `crytic/echidna`, `ConsenSysDiligence/mythril`, `ConsenSysDiligence/surya`, `SunWeb3Sec/DeFiHackLabs`, `Cyfrin/audit-checklist`, `devdacian/ai-auditor-primers`, `0xMacro/awesome-solana-security`, `OffcierCia/On-Chain-Investigations-Tools-List`, `OffcierCia/Crypto-OpSec-SelfGuard-RoadMap`, `solodit.cyfrin.io`, `certora.com`, `updraft.cyfrin.io`.
-4. **OSINT, DFIR & Privacy**: `bbot`, `subfinder`, `web-check`, `maigret`, `sherlock`, `theHarvester`, `Velocidex/velociraptor`, `TheHive`, `malwoverview`, `ForensicsTools`, `forensicosint.com`, `deaddrop.theosintconsultants.com`, `xcircle.me`, `opensourcemalware.com`, `cybermonit.com/leaks`, `privacyguides.org`, `thenewoil.org`.
+4. **OSINT, DFIR & Privacy**: `bbot`, `subfinder`, `naabu`, `katana`, `web-check`, `maigret`, `sherlock`, `theHarvester`, `Velocidex/velociraptor`, `TheHive`, `malwoverview`, `ForensicsTools`, `forensicosint.com`, `deaddrop.theosintconsultants.com`, `xcircle.me`, `opensourcemalware.com`, `cybermonit.com/leaks`, `privacyguides.org`, `thenewoil.org`.
 
 ---
 
 ## 6. Supply-Chain Advisories & Read-Only Threat Intel
 
-* **⚠️ ARTEX Supply-Chain Advisory (`darkfibr/artex-forensics`)**: Blackfish Security's static binary disassembly proved the legacy `tomicdd/artex` Docker Hub image carried an unauthenticated root RCE backdoor in `server.verifyCaptcha`, and that deleted upstream `Autumn-27/ARTEX` removed engagement-scope checks (`guard/guard.go`). **Never run third-party prebuilt ARTEX containers**; evaluate only audited source builds like [`failsafe-security/artex`](https://github.com/failsafe-security/artex) inside an isolated authorized lab.
+* **⚠️ ARTEX Supply-Chain Advisory (`darkfibr/artex-forensics` + `RuoJi6/ARTEX` Source Audit)**: Blackfish Security's static binary disassembly proved the legacy `tomicdd/artex` Docker Hub image carried an unauthenticated root RCE backdoor in `server.verifyCaptcha`, and that deleted upstream `Autumn-27/ARTEX` removed engagement-scope checks (`guard/guard.go`). Our static source audit of successor repo `RuoJi6/ARTEX` (`2026-12-08`) confirmed RoE authorization-scope enforcement remains removed in `guard/guard.go` while `docker-compose.yml` pulls prebuilt `ruoji6/artex:latest` with `/var/run/docker.sock` mounted. **Never run third-party prebuilt ARTEX containers**; evaluate only audited source builds like [`failsafe-security/artex`](https://github.com/failsafe-security/artex) inside an isolated authorized lab.
 * **Read-Only Threat-Intel Indexes**: Prompt-injection mitigation/research (`Valhall-ai/prompt-injection-mitigations`, `trailofbits/anamorpher`, `utkusen/promptmap`, `ZeroLeaks/zeroleaks`, `elder-plinius/CL4R1T4S`, `unjail.ai`) and defensive darkweb breach-monitoring references (`DedSecInside/TorBot`, `s-rah/onionscan`, `ahmia/ahmia-site`, `megadose/OnionSearch`, `iudicium/pryingdeep`, `jobiryasir/darkweb-data-breach-osint`) are indexed purely as read-only defensive/CTI references.
 
 ---
