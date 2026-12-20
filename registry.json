@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "name": "ai-security-playbook",
   "description": "Vault-first AI Security Meta-Router, 7 Multi-Skill Workflow Combos, and Quarantine-Auditing Upstream Registry covering AppSec, AI/LLM Security, Authorized Pentesting, Cloud/K8s, Web3 Audits, OSINT, and Binary RE/Forensics.",
   "localSkills": [
@@ -66,7 +66,10 @@
         "project-codeguard",
         "grim-prompter-threat-model",
         "safe-anything",
-        "cybedefend"
+        "cybedefend",
+        "quantum-safe",
+        "loophalt-security-scan",
+        "codex-security"
       ]
     },
     "ai-agent-llm-defense": {
@@ -80,7 +83,8 @@
         "secureclaw",
         "openclaw-skills-security",
         "ai-infra-guard",
-        "safe-anything"
+        "safe-anything",
+        "devops-security-agent-skills"
       ]
     },
     "authorized-pentest-bounty": {
@@ -93,7 +97,8 @@
         "cyber-monster",
         "harness-kit",
         "raptor",
-        "cybermes"
+        "cybermes",
+        "recon-skills"
       ]
     },
     "cloud-k8s-hardening": {
@@ -101,7 +106,9 @@
       "localSkill": "combo-cloud-k8s-hardening",
       "upstreamSkills": [
         "project-codeguard",
-        "anthropic-cybersecurity-skills"
+        "anthropic-cybersecurity-skills",
+        "devops-security-agent-skills",
+        "vigil-soc-skills"
       ]
     },
     "web3-smart-contract-audit": {
@@ -116,7 +123,8 @@
       "localSkill": "combo-osint-attack-surface",
       "upstreamSkills": [
         "claude-osint",
-        "ex-ussr-kinship-research"
+        "ex-ussr-kinship-research",
+        "recon-skills"
       ]
     },
     "binary-re-forensics": {
@@ -381,6 +389,60 @@
       "category": "AppSec & Agentic ASPM",
       "license": "AGPL-3.0",
       "description": "Open-source self-hosted Agentic ASPM (Snyk alternative) combining multi-scanner triage (Trivy, Opengrep, Gitleaks, Noir) with proof-backed AI entry-point auditing."
+    },
+    {
+      "id": "quantum-safe",
+      "repo": "DrCintas/quantum-safe",
+      "subPath": "skills/quantum-safe",
+      "tier": "defensive",
+      "category": "Post-Quantum Cryptography & AppSec",
+      "license": "MIT",
+      "description": "Audits cryptographic inventories and migrates codebases to hybrid NIST post-quantum cryptography (ML-KEM, ML-DSA, SLH-DSA)."
+    },
+    {
+      "id": "loophalt-security-scan",
+      "repo": "loophalt/loophalt",
+      "subPath": "skills/loophalt-security-scan",
+      "tier": "defensive",
+      "category": "AppSec & Static SAST",
+      "license": "MIT",
+      "description": "Lightweight static security scanner detecting hardcoded secrets, SQLi, XSS, command injection, path traversal, and weak crypto."
+    },
+    {
+      "id": "codex-security",
+      "repo": "openai/codex-security",
+      "subPath": "plugins/codex-security/skills",
+      "tier": "defensive",
+      "category": "AppSec & Vulnerability Validation",
+      "license": "Apache-2.0",
+      "description": "25 official OpenAI Codex Security AppSec plugin skills covering attack-path analysis, patch risk, vulnerability discovery, validation, and remediation."
+    },
+    {
+      "id": "devops-security-agent-skills",
+      "repo": "BagelHole/DevOps-Security-Agent-Skills",
+      "subPath": "security",
+      "tier": "defensive",
+      "category": "Cloud, DevSecOps & AI Hardening",
+      "license": "MIT",
+      "description": "Modular DevSecOps, cloud/container/Kubernetes hardening, AI/MCP security guardrails, secrets management, and compliance skill suite."
+    },
+    {
+      "id": "recon-skills",
+      "repo": "uphiago/recon-skills",
+      "subPath": "",
+      "tier": "vault",
+      "category": "Authorized Recon & Web/Cloud/MCP Pentesting",
+      "license": "MIT",
+      "description": "137 field-tested modular offensive recon and penetration testing skills across web/API, cloud, WordPress, MCP, and supply-chain surfaces."
+    },
+    {
+      "id": "vigil-soc-skills",
+      "repo": "Vigil-SOC/vigil",
+      "subPath": "clients/claude-code/skills",
+      "tier": "vault",
+      "category": "Agentic SOC, Detection & Threat Hunting",
+      "license": "Apache-2.0",
+      "description": "30 agentic SOC triage, investigation, detection engineering, case management, and threat-hunting skills paired with Vigil MCP."
     }
   ],
   "agentFrameworks": [
@@ -531,6 +593,55 @@
       "category": "TUI + Kali Sandbox Recon Agent",
       "license": "MIT",
       "description": "Autonomous TUI reconnaissance and security assessment agent pairing a Dockerized Kali sandbox with local SQLite FTS5 CVE/Nuclei indexing."
+    },
+    {
+      "id": "openhack-harness",
+      "repo": "openhackai/OpenHack",
+      "category": "Open-Source Pentest Harness",
+      "license": "AGPL-3.0",
+      "description": "Open-source autonomous penetration testing harness orchestrating SAST, LLM agents, and authorized offensive workflows."
+    },
+    {
+      "id": "cairn",
+      "repo": "oritera/Cairn",
+      "category": "AI State-Space Security Search",
+      "license": "AGPL-3.0",
+      "description": "General-purpose AI state-space search engine validated on autonomous blackbox penetration testing and CTF benchmarks."
+    },
+    {
+      "id": "redcell",
+      "repo": "martian56/redcell",
+      "category": "LangGraph Kali Red-Team Platform",
+      "license": "MIT",
+      "description": "Autonomous LangGraph/LiteLLM multi-agent red-team platform executing end-to-end pentests inside an isolated Kali container."
+    },
+    {
+      "id": "pentest-harness",
+      "repo": "S1N6H/pentest-harness",
+      "category": "Self-Hosted AI Pentest Harness",
+      "license": "MIT",
+      "description": "Self-hosted AI agent harness built for authorized penetration tests, bug bounty engagements, security labs, and CTFs."
+    },
+    {
+      "id": "vigil-soc",
+      "repo": "Vigil-SOC/vigil",
+      "category": "Human-on-the-Loop Agentic AI SOC",
+      "license": "Apache-2.0",
+      "description": "Open-source agentic AI SOC daemon where agents triage, investigate, and hunt over MCP with human-in-the-loop governance."
+    },
+    {
+      "id": "solongate-agent-security",
+      "repo": "solongate/agent-security",
+      "category": "Local AI Coding Agent Security Gateway",
+      "license": "Apache-2.0",
+      "description": "Local-first open-source security gateway enforcing tool-call policies, secret detection, and on-device action auditing for coding agents."
+    },
+    {
+      "id": "claude-code-security-review",
+      "repo": "anthropics/claude-code-security-review",
+      "category": "Official Anthropic PR Security Review Action",
+      "license": "MIT",
+      "description": "Official Anthropic AI-powered GitHub Action using Claude to analyze pull request code changes for security vulnerabilities."
     }
   ],
   "mcpServers": [
@@ -687,6 +798,27 @@
       "domain": "Self-Hosted Agentic ASPM & Triage MCP",
       "license": "AGPL-3.0",
       "description": "Local & cloud AppSec Posture Management MCP server coordinating SAST, SCA, IaC, secret findings, and exploitability triage."
+    },
+    {
+      "id": "mitmora-mcp",
+      "repo": "nomukii/Mitmora",
+      "domain": "Rust HTTP/WS/TCP MITM Proxy MCP",
+      "license": "MIT",
+      "description": "Cross-platform interactive HTTP(S), WebSocket, and TCP debugging proxy in Rust featuring native desktop UI, plugin sandbox, and MCP server."
+    },
+    {
+      "id": "knife-re-mcp",
+      "repo": "bl4ckr0ss3/knife",
+      "domain": "Rust Binary RE CLI/TUI & MCP",
+      "license": "MIT",
+      "description": "Terminal-first Rust reverse engineering toolkit providing PE/ELF/Mach-O disassembly and binary analysis via CLI, TUI, and MCP."
+    },
+    {
+      "id": "cvengine-mcp",
+      "repo": "hevnsnt/CVEngine",
+      "domain": "AI Attack-Surface & Validation MCP",
+      "license": "GPL-3.0",
+      "description": "AI-first external attack-surface assessment platform combining BBOT/Nmap/Nuclei discovery with evidence-based validation over MCP."
     }
   ],
   "securityResources": [
@@ -1037,16 +1169,88 @@
       "url": "https://github.com/hackops-academy/nightx",
       "category": "AppSec, Cloud & Detection",
       "description": "Kali Linux automated reconnaissance and web/API vulnerability check wrapper for lab and authorized assessments."
+    },
+    {
+      "name": "Awesome AI Security (ottosulin)",
+      "url": "https://github.com/ottosulin/awesome-ai-security",
+      "category": "AI & LLM Security",
+      "description": "Curated index of AI/LLM security papers, frameworks, defenses, and adversarial research."
+    },
+    {
+      "name": "Awesome AI Security Tools (scadastrangelove)",
+      "url": "https://github.com/scadastrangelove/awesome-ai-security-tools",
+      "category": "AI & LLM Security",
+      "description": "Curated catalog of public-source, research, and commercial AI security and AI-assisted cybersecurity tools."
+    },
+    {
+      "name": "Anthropic GDPR / Privacy Toolkit",
+      "url": "https://github.com/0xSero/anthropic-gdpr-toolkit",
+      "category": "OSINT & Forensics",
+      "description": "Zero-PII GDPR, UK GDPR, CCPA, and global privacy rights templates and offline request generator."
+    },
+    {
+      "name": "ArtexPot",
+      "url": "https://github.com/NebuSec/ArtexPot",
+      "category": "AI & LLM Security",
+      "description": "Defensive deception honeypots designed to trap and study autonomous AI hacking agents."
+    },
+    {
+      "name": "Dreadnode AI Red Teaming Cookbook",
+      "url": "https://github.com/dreadnode/ai-red-teaming-cookbook",
+      "category": "AI & LLM Security",
+      "description": "Runnable Jupyter notebooks for red-teaming machine learning and generative AI systems."
+    },
+    {
+      "name": "ShareLint",
+      "url": "https://github.com/jasonzhang06-source/sharelint",
+      "category": "OSINT & Forensics",
+      "description": "Local-first privacy preflight scanner catching secrets, PII, metadata, and hidden document content before sharing files or archives."
+    },
+    {
+      "name": "GitHub Security Lab gh-secure",
+      "url": "https://github.com/GitHubSecurityLab/gh-secure",
+      "category": "AppSec, Cloud & Detection",
+      "description": "Official GitHub CLI extension enabling repository security features following GitHub Security Lab best practices."
+    },
+    {
+      "name": "Sigwood",
+      "url": "https://github.com/helixmap/sigwood",
+      "category": "AppSec, Cloud & Detection",
+      "description": "Local-first DFIR and threat-hunting engine over Zeek, Pi-hole, syslog, systemd journal, and AWS CloudTrail logs."
+    },
+    {
+      "name": "OsintHunter",
+      "url": "https://github.com/letox4/OsintHunter",
+      "category": "OSINT & Forensics",
+      "description": "Graph-based OSINT investigation toolkit featuring 49 modules, confidence scoring, alias families, timelines, and reports."
+    },
+    {
+      "name": "DOPPLERGEIST",
+      "url": "https://github.com/1337isnot1337/DOPPLERGEIST",
+      "category": "OSINT & Forensics",
+      "description": "Python acoustic geolocation tool matching aircraft Doppler audio signatures against historical ADS-B flight data."
+    },
+    {
+      "name": "Full Bug Bounty Hunting Methodology 2026",
+      "url": "https://github.com/Cyber-note/Full-Bug-Bounty-Hunting-Methodology-2026",
+      "category": "OSINT & Forensics",
+      "description": "End-to-end target reconnaissance methodology covering passive enumeration, ASN/CIDR mapping, JS analysis, and origin IP discovery."
+    },
+    {
+      "name": "Moria Firmware Analyzer",
+      "url": "https://github.com/nmatt0/moria",
+      "category": "OSINT & Forensics",
+      "description": "C++ IoT embedded firmware identification and extraction toolkit for hardware security research."
     }
   ],
   "supplyChainAdvisories": [
     {
       "id": "artex-tomicdd-backdoor",
       "severity": "CRITICAL",
-      "affectedArtifact": "tomicdd/artex (legacy Docker Hub image), deleted Autumn-27/ARTEX upstream, & RuoJi6/ARTEX (ruoji6/artex:latest prebuilt Docker Hub defaults)",
+      "affectedArtifact": "tomicdd/artex (legacy Docker Hub image), deleted Autumn-27/ARTEX upstream, RuoJi6/ARTEX (ruoji6/artex:latest prebuilt Docker Hub defaults), & jiwoochris/artex-global (ghcr.io/jiwoochris/artex-global:latest prebuilt GHCR defaults)",
       "evidenceRepo": "darkfibr/artex-forensics",
-      "summary": "Static binary disassembly proved the legacy prebuilt Docker Hub image injected an unauthenticated command-execution backdoor inside server.verifyCaptcha and upstream Autumn-27/ARTEX removed engagement-scope enforcement (guard/guard.go). Direct source audit of successor repo RuoJi6/ARTEX (2026-12-08) confirms RoE authorization-scope enforcement remains removed in guard/guard.go (lines 4-7, guard.New() nil interceptor) while docker-compose.yml pulls prebuilt ruoji6/artex:latest & ruoji6/artex-sandbox:latest with /var/run/docker.sock mounted and a binary selfupdate/ package.",
-      "recommendation": "Never pull third-party prebuilt ARTEX containers (including tomicdd/artex or ruoji6/artex:latest). Use the audited source-built, localhost-bound failsafe-security/artex distribution or inspect the source-built BaaRai/ARTEX fork inside an isolated authorized lab without host Docker socket exposure."
+      "summary": "Static binary disassembly proved the legacy prebuilt Docker Hub image injected an unauthenticated command-execution backdoor inside server.verifyCaptcha and upstream Autumn-27/ARTEX removed engagement-scope enforcement (guard/guard.go). Direct source audit of RuoJi6/ARTEX (2026-12-08) confirmed RoE authorization-scope enforcement remains removed in guard/guard.go (guard.New() nil interceptor) while docker-compose.yml pulls prebuilt ruoji6/artex:latest & ruoji6/artex-sandbox:latest with /var/run/docker.sock mounted and a binary selfupdate/ package. Inspection of jiwoochris/artex-global (2026-12-20) similarly confirmed its docker-compose.yml defaults to pulling prebuilt ghcr.io/jiwoochris/artex-global:${ARTEX_TAG:-latest}.",
+      "recommendation": "Never pull third-party prebuilt ARTEX containers (including tomicdd/artex, ruoji6/artex:latest, or ghcr.io/jiwoochris/artex-global:latest). Use the audited source-built, localhost-bound failsafe-security/artex distribution or build strictly from audited source inside an isolated authorized lab without host Docker socket exposure."
     }
   ]
 }

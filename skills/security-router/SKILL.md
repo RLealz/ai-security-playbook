@@ -9,7 +9,7 @@ description: >
 license: MIT
 metadata:
   author: RLealz
-  version: "1.2.0"
+  version: "1.4.0"
 ---
 
 # 🛡️ AI Security Router & Authorized-Scope Gate
@@ -26,13 +26,13 @@ Match the user's request to one of our **7 Specialized Security Combos** (`defen
 
 | Intent | Active Combo | Primary Skills & Tier | Reference Tools & MCPs |
 | :--- | :--- | :--- | :--- |
-| **Web App, API, Auth & Codebase Security Review** | **Combo 1: AppSec & Code Audit** (`combo-appsec-code-audit`) | `cloudflare-security-audit`, `anthropic-defending-code`, `vercel-deepsec`, `google-mantis`, `ghostsecurity-skills`, `vibe-shield`, `project-codeguard`, `grim-prompter-threat-model` *(Defensive)* | `semgrep/mcp`, `trivy-mcp`, `defectdojo-mcp`, `trufflehog`, `trivy`, `OWASP/wstg` |
-| **LLM Guardrails, Agent Sandboxing & Skill Supply-Chain Audit** | **Combo 2: AI & Agent Defense** (`combo-ai-agent-llm-defense`) | `vibe-shield`, `agentshield`, `tirith`, `clawsec`, `secureclaw`, `openclaw-skills-security`, `ai-infra-guard` *(Defensive)* | `promptfoo`, `NVIDIA/garak`, `cisco-ai-defense/skill-scanner`, `mcp-context-protector`, `mcp-server-scanner`, `openguardrails`, `AIGoat` |
-| **Authorized Pentest, Bug Bounty & Red-Team Engagement** | **Combo 3: Authorized Pentest & Bounty** (`combo-authorized-pentest-bounty`) | `claude-bughunter`, `claude-red`, `pentest-agents`, `cyber-monster`, `harness-kit`, `raptor`, `cybermes` *(Vault-First)* | `strix`, `shannon`, `pentagi`, `Zypheron-CLI`, `airecon`, `failsafe-security/artex`, `hexstrike-ai`, `caido-mcp-server`, `PortSwigger/mcp-server`, `mcp-for-security`, `NmapMCP`, `redamon` |
-| **Cloud, Container, K8s & Purple-Team Detection** | **Combo 4: Cloud & K8s Hardening** (`combo-cloud-k8s-hardening`) | `project-codeguard` *(Defensive)* + `anthropic-cybersecurity-skills` Blue-Team *(Vault)* | `trivy`, `trivy-mcp`, `prowler`, `wazuh`, `SigmaHQ/sigma`, `atomic-red-team`, `cynative`, `bunkerweb`, `owLSM` |
+| **Web App, API, Auth & Codebase Security Review** | **Combo 1: AppSec & Code Audit** (`combo-appsec-code-audit`) | `cloudflare-security-audit`, `anthropic-defending-code`, `vercel-deepsec`, `google-mantis`, `ghostsecurity-skills`, `vibe-shield`, `project-codeguard`, `grim-prompter-threat-model`, `safe-anything`, `cybedefend`, `quantum-safe`, `loophalt-security-scan`, `codex-security` *(Defensive)* | `semgrep/mcp`, `safe-anything-mcp`, `cybedefend-mcp`, `trivy-mcp`, `defectdojo-mcp`, `trufflehog`, `trivy`, `gh-secure`, `OWASP/wstg` |
+| **LLM Guardrails, Agent Sandboxing & Skill Supply-Chain Audit** | **Combo 2: AI & Agent Defense** (`combo-ai-agent-llm-defense`) | `vibe-shield`, `agentshield`, `tirith`, `clawsec`, `secureclaw`, `openclaw-skills-security`, `ai-infra-guard`, `safe-anything`, `devops-security-agent-skills` *(Defensive)* | `solongate/agent-security`, `claude-code-security-review`, `promptfoo`, `NVIDIA/garak`, `cisco-ai-defense/skill-scanner`, `mcp-context-protector`, `mcp-server-scanner`, `openguardrails`, `ArtexPot`, `AIGoat` |
+| **Authorized Pentest, Bug Bounty & Red-Team Engagement** | **Combo 3: Authorized Pentest & Bounty** (`combo-authorized-pentest-bounty`) | `claude-bughunter`, `claude-red`, `pentest-agents`, `cyber-monster`, `harness-kit`, `recon-skills`, `raptor`, `cybermes` *(Vault-First)* | `strix`, `shannon`, `pentagi`, `OpenHack`, `Cairn`, `redcell`, `pentest-harness`, `Zypheron-CLI`, `airecon`, `failsafe-security/artex`, `hexstrike-ai`, `mitmora-mcp`, `cvengine-mcp`, `caido-mcp-server`, `PortSwigger/mcp-server`, `mcp-for-security`, `NmapMCP`, `redamon` |
+| **Cloud, Container, K8s & Purple-Team Detection** | **Combo 4: Cloud & K8s Hardening** (`combo-cloud-k8s-hardening`) | `project-codeguard`, `devops-security-agent-skills` *(Defensive)* + `anthropic-cybersecurity-skills`, `vigil-soc-skills` *(Vault)* | `Vigil-SOC/vigil`, `trivy`, `trivy-mcp`, `prowler`, `sigwood`, `wazuh`, `SigmaHQ/sigma`, `atomic-red-team`, `cynative`, `bunkerweb`, `owLSM` |
 | **Solidity, EVM & Solana Smart Contract Audit** | **Combo 5: Web3 & Smart Contract Audit** (`combo-web3-smart-contract-audit`) | `trailofbits-skills` *(Defensive)* + `solidity-security` + `devdacian/ai-auditor-primers` | `slither`, `slither-mcp`, `echidna`, `mythril`, `surya`, `DeFiHackLabs`, `solodit.cyfrin.io`, `certora.com` |
-| **Authorized OSINT, Attack-Surface & Breach Intel** | **Combo 6: OSINT & Attack Surface** (`combo-osint-attack-surface`) | `claude-osint`, `ex-ussr-kinship-research` *(Vault)* | `OpenOSINT`, `bbot`, `subfinder`, `web-check`, `maigret`, `sherlock`, `darknet-mcp-server`, `forensicosint.com` |
-| **Binary RE, Malware Forensics & Threat-Model Bluebooks** | **Combo 7: Binary RE, Forensics & Bluebook** (`combo-binary-re-forensics`) | `reverse-skill`, `raptor` *(Vault)* + `grim-prompter-threat-model` *(Defensive)* + STRIDE / Bluebook skills | `morluto/rea`, `LaurieWired/GhidraMCP`, `apkscope`, `Velocidex/velociraptor`, `TheHive`, `malwoverview`, `ForensicsTools`, `darkfibr/artex-forensics` |
+| **Authorized OSINT, Attack-Surface & Breach Intel** | **Combo 6: OSINT & Attack Surface** (`combo-osint-attack-surface`) | `claude-osint`, `recon-skills`, `ex-ussr-kinship-research` *(Vault)* | `OpenOSINT`, `cvengine-mcp`, `OsintHunter`, `DOPPLERGEIST`, `bbot`, `subfinder`, `web-check`, `maigret`, `sherlock`, `darknet-mcp-server`, `forensicosint.com` |
+| **Binary RE, Malware Forensics & Threat-Model Bluebooks** | **Combo 7: Binary RE, Forensics & Bluebook** (`combo-binary-re-forensics`) | `reverse-skill`, `raptor` *(Vault)* + `grim-prompter-threat-model` *(Defensive)* + STRIDE / Bluebook skills | `morluto/rea`, `bl4ckr0ss3/knife`, `LaurieWired/GhidraMCP`, `apkscope`, `nmatt0/moria`, `Velocidex/velociraptor`, `TheHive`, `malwoverview`, `ForensicsTools`, `darkfibr/artex-forensics` |
 
 ---
 
@@ -63,8 +63,8 @@ Every workflow executed under `security-router` MUST obey all 6 laws:
 
 * Read [`references/SECURITY_RESOURCES.md`](references/SECURITY_RESOURCES.md) for the complete categorized catalog of:
   * AI/LLM scanners, guardrails, and skill auditors
-  * 21 autonomous AI security & pentesting frameworks
-  * 20 security & OSINT MCP servers
-  * 54 curated AppSec, Cloud, Web3, OSINT, Privacy, Forensics, and RE toolchains & labs
-  * Supply-chain advisories (`ARTEX`) and read-only threat-intel research references
+  * 28 autonomous AI security & pentesting frameworks
+  * 25 security & OSINT MCP servers
+  * 70 curated AppSec, Cloud, Web3, OSINT, Privacy, Forensics, and RE toolchains & labs
+  * Supply-chain advisories (`ARTEX`: `tomicdd/artex`, `RuoJi6/ARTEX`, `jiwoochris/artex-global`) and read-only threat-intel research references
 * Read [`references/VAULT_ARCHITECTURE.md`](references/VAULT_ARCHITECTURE.md) for instructions on Vault-First installation, mounting on demand, and restoring clean active-skill budgets.
