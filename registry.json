@@ -1064,9 +1064,9 @@
     },
     {
       "name": "f-ck_data_brokers",
-      "url": "https://github.com/gary23w/f-ck_data_brokers",
+      "url": "https://databrokers.dev/",
       "category": "OSINT & Forensics",
-      "description": "Local Python privacy automation tool generating and tracking data deletion and opt-out requests across 750+ data brokers."
+      "description": "Local Python privacy tool for generating and tracking data deletion and opt-out requests across more than 700 data brokers."
     },
     {
       "name": "pwn.college",
